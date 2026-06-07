@@ -1,0 +1,43 @@
+stage: sft
+do_train: true
+
+model_name_or_path: models/Qwen/Qwen3-4B
+template: qwen
+trust_remote_code: true
+
+dataset_dir: ./
+dataset: traindataset
+cutoff_len: 2048
+preprocessing_num_workers: 8
+
+finetuning_type: lora
+lora_rank: 16
+lora_alpha: 32
+lora_target: "all"
+lora_dropout: 0.05
+
+quantization_bit: 4
+output_dir: ./ckpt/sft_stl_0211
+num_train_epochs: 5
+per_device_train_batch_size: 1
+learning_rate: 5e-5
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+weight_decay: 0.01
+logging_steps: 10
+save_strategy: epoch
+save_total_limit: 2
+bf16: true                  
+gradient_checkpointing: true
+ddp_timeout: 3600
+
+report_to: tensorboard
+seed: 42
+
+ddp_backend: nccl
+gradient_accumulation_steps: 64
+
+#distributed_mode: deepspeed
+#deepspeed:
+#  stage: 0
+#  offload_optimizer: true
